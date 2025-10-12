@@ -34,21 +34,17 @@ export default function StockAnalysis({ analysis }: StockAnalysisProps) {
   return (
     <div className='bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden'>
       {/* Header */}
-      <div className='bg-gradient-to-br from-gray-700 to-black px-6 py-4'>
-        <div className='flex items-center justify-between'>
+      <div className='px-6 py-4'>
+        <div className='flex items-center justify-between border-b border-gray-200 pb-3'>
           <div>
-            <h2 className='text-2xl font-bold text-white mb-1'>
-              {analysis.symbol}
-            </h2>
-            <p className='text-blue-100 text-sm'>AI-Powered Stock Analysis</p>
+            <h2 className='text-2xl font-bold mb-1'>{analysis.symbol}</h2>
+            <p className='text-sm'>AI-Powered Stock Analysis</p>
           </div>
-          <div className='px-4 py-2 font-bold text-lg text-white'>
-            {analysis.currentPrice}
-          </div>
+          <div className='px-4 py-2 font-bold text-lg'>SHORT POSITION</div>
         </div>
       </div>
 
-      <div className='p-6 space-y-6'>
+      <div className='px-6 pb-6 pt-3 space-y-6'>
         {/* Price Overview */}
         <div className='grid grid-cols-3 gap-4'>
           <div className='bg-gray-50 rounded-lg p-4'>
