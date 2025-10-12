@@ -30,7 +30,7 @@ export default function TrendingNews({ news, stockSymbol }: TrendingNewsProps) {
   };
 
   return (
-    <div className='bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden'>
+    <div className='bg-white rounded-2xl overflow-hidden'>
       {/* Header */}
       <div className='bg-gradient-to-br from-gray-700 to-black px-6 py-4'>
         <div className='flex items-center gap-3'>

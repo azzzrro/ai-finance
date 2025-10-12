@@ -32,7 +32,7 @@ export default function StockAnalysis({ analysis }: StockAnalysisProps) {
   };
 
   return (
-    <div className='bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden'>
+    <div className='bg-white rounded-2xl overflow-hidden'>
       {/* Header */}
       <div className='px-6 py-4'>
         <div className='flex items-center justify-between border-b border-gray-200 pb-3'>

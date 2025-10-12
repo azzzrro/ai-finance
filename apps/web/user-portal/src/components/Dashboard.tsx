@@ -45,8 +45,8 @@ export default function Dashboard({ analysis, isLoading }: DashboardProps) {
   }
 
   return (
-    <div className='bg-gray-50 overflow-y-auto'>
-      <div className='max-w-7xl mx-auto p-6 space-y-6'>
+    <div className='bg-gray-100 overflow-y-auto'>
+      <div className='max-w-7xl mx-auto p-7 space-y-6'>
         {/* Stock Analysis Section */}
         <StockAnalysis analysis={analysis} />
 
