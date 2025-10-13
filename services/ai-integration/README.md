@@ -1,12 +1,15 @@
 # AI Integration Service
 
-FastAPI-based microservice for AI integration functionality.
+FastAPI-based microservice for AI integration functionality with Dapr support.
 
-## How to Run
-
-### Prerequisites
+## Prerequisites
 - Python 3.8+
 - pip
+- Dapr runtime installed and running
+- Dapr placement service running on port 50005
+- Dapr sidecar configured with app-id: ai-integration
+
+## How to Run
 
 ### Installation
 ```bash

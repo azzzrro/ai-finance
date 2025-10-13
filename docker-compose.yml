@@ -1,6 +1,14 @@
-version: '3.8'
-
 services:
+  # Dapr Placement Service
+  dapr-placement:
+    image: "daprio/dapr:1.13.5"
+    command: ["./placement", "-port", "50005"]
+    ports:
+      - "50005:50005"
+    networks:
+      - ai-finance-network
+    restart: unless-stopped
+
   # Frontend - React User Portal
   frontend:
     build:
@@ -44,7 +52,7 @@ services:
       retries: 3
       start_period: 40s
 
-  # AI Integration - Python FastAPI Service
+  # AI Integration Service
   ai-integration:
     build:
       context: ./services/ai-integration
@@ -55,6 +63,7 @@ services:
       - PORT=3001
       - HOST=0.0.0.0
       - SERVICE_NAME=ai-integration
+      - GOOGLE_API_KEY=${GOOGLE_API_KEY}
     networks:
       - ai-finance-network
     restart: unless-stopped
@@ -65,11 +74,93 @@ services:
       retries: 3
       start_period: 40s
 
+  # AI Integration Dapr Sidecar
+  ai-integration-dapr:
+    image: "daprio/daprd:1.12.0"
+    command: [
+      "./daprd",
+      "-app-id", "ai-integration",
+      "-app-port", "3001",
+      "-dapr-http-port", "3501",
+      "-dapr-grpc-port", "50001",
+      "-placement-host-address", "dapr-placement:50005",
+      "-log-level", "info"
+    ]
+    depends_on:
+      - ai-integration
+      - dapr-placement
+    network_mode: "service:ai-integration"
+    restart: unless-stopped
+
+  # Auth Service - Go Service for Authentication
+  auth-service:
+    build:
+      context: ./services/auth-service
+      dockerfile: Dockerfile
+    ports:
+      - "3002:3002"
+    environment:
+      - PORT=3002
+      - SERVICE_NAME=auth-service
+      - KITE_API_KEY=${KITE_API_KEY}
+      - KITE_API_SECRET=${KITE_API_SECRET}
+      - KITE_ACCESS_TOKEN=${KITE_ACCESS_TOKEN}
+    networks:
+      - ai-finance-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:3002/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # Core Engine Service
+  core-engine:
+    build:
+      context: ./services/core-engine
+      dockerfile: Dockerfile
+    ports:
+      - "3003:3003"
+    environment:
+      - PORT=3003
+      - SERVICE_NAME=core-engine
+      - KITE_API_KEY=${KITE_API_KEY}
+      - KITE_ACCESS_TOKEN=${KITE_ACCESS_TOKEN}
+      - AI_INTEGRATION_APP_ID=ai-integration
+    networks:
+      - ai-finance-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:3003/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # Core Engine Dapr Sidecar
+  core-engine-dapr:
+    image: "daprio/daprd:1.12.0"
+    command: [
+      "./daprd",
+      "-app-id", "core-engine",
+      "-app-port", "3003",
+      "-dapr-http-port", "3502",
+      "-dapr-grpc-port", "50002",
+      "-placement-host-address", "dapr-placement:50005",
+      "-log-level", "info"
+    ]
+    depends_on:
+      - core-engine
+      - dapr-placement
+    network_mode: "service:core-engine"
+    restart: unless-stopped
+
 networks:
   ai-finance-network:
     driver: bridge
 
-# Optional: Add volumes for development
+
 # volumes:
 #   frontend-node-modules:
 #   api-gateway-modules:
