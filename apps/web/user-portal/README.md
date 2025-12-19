@@ -1,95 +1,36 @@
-# AI Finance - User Portal
+This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
-React + TypeScript frontend for the AI Finance application.
+## Getting Started
 
-## 🚀 Quick Start
-
-### Prerequisites
-
-- Node.js 20+
-- npm or yarn
-
-### Installation
-
-```bash
-npm install
-```
-
-### Development
+First, run the development server:
 
 ```bash
 npm run dev
+# or
+yarn dev
+# or
+pnpm dev
+# or
+bun dev
 ```
 
-### Building
+Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-```bash
-npm run build
-```
+You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
-### Preview Production Build
+This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
-```bash
-npm run preview
-```
+## Learn More
 
-## 🛠️ Development Tools
+To learn more about Next.js, take a look at the following resources:
 
-### Code Formatting (Prettier)
+- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
+- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
 
-```bash
-# Format all files
-npm run format
+You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
-# Check if files are formatted correctly
-npm run format:check
-```
+## Deploy on Vercel
 
-### Linting (ESLint)
+The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
-```bash
-npm run lint
-```
-
-## 📁 Project Structure
-
-```
-src/
-├── App.tsx          # Main app component
-├── main.tsx         # Entry point
-├── index.css        # Global styles
-├── App.css          # App-specific styles
-├── assets/          # Static assets
-└── vite-env.d.ts    # TypeScript declarations
-```
-
-## 🎨 Code Style
-
-This project uses:
-
-- **TypeScript** for type safety
-- **Prettier** for consistent code formatting
-- **ESLint** for code quality
-- **React 19** with modern hooks and patterns
-
-### Prettier Configuration
-
-- Single quotes for JSX
-- Semicolons required
-- 2-space indentation
-- 80-character line width
-- Trailing commas (ES5 style)
-
-## 🚢 Deployment
-
-The app is containerized and can be run via Docker:
-
-```bash
-# Build the Docker image
-docker build -t ai-finance-frontend .
-
-# Run the container
-docker run -p 80:80 ai-finance-frontend
-```
-
-For full deployment, use the root-level `docker-compose.yml`.
+Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
