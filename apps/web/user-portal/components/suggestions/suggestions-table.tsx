@@ -5,8 +5,8 @@ import { Search, Filter, TrendingUp, TrendingDown, Minus, Calendar, ArrowUpDown 
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import { DUMMY_SUGGESTIONS } from "@/lib/dummy-data"
-import { cn } from "@/lib/utils"
+import { DUMMY_SUGGESTIONS } from "@/utils/dummy-data"
+import { cn } from "@/utils/utils"
 
 export function SuggestionsTable() {
   const [searchQuery, setSearchQuery] = useState("")

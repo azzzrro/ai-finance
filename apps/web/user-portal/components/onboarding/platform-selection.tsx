@@ -4,7 +4,7 @@ import { useState } from "react"
 import { useRouter } from "next/navigation"
 import { Check, ArrowRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { TRADING_PLATFORMS } from "@/lib/dummy-data"
+import { TRADING_PLATFORMS } from "@/utils/dummy-data"
 
 export function PlatformSelection() {
   const router = useRouter()

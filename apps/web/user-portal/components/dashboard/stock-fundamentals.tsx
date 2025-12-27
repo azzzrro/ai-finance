@@ -1,8 +1,8 @@
 "use client"
 
 import { TrendingUp, TrendingDown, Activity, BarChart3, PieChart, Calendar } from "lucide-react"
-import { generateStockFundamentals } from "@/lib/dummy-data"
-import { cn } from "@/lib/utils"
+import { generateStockFundamentals } from "@/utils/dummy-data"
+import { cn } from "@/utils/utils"
 
 interface StockFundamentalsProps {
   symbol: string

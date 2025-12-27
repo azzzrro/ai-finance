@@ -6,8 +6,8 @@ import { useState, useRef, useEffect } from "react"
 import { Send, Sparkles, Bot, User, TrendingUp, TrendingDown, Target, ShieldAlert } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import { generateAISuggestion, DUMMY_CHAT_MESSAGES } from "@/lib/dummy-data"
-import { cn } from "@/lib/utils"
+import { generateAISuggestion, DUMMY_CHAT_MESSAGES } from "@/utils/dummy-data"
+import { cn } from "@/utils/utils"
 
 interface Message {
   id: string

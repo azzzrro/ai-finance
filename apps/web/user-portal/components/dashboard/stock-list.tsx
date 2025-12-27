@@ -3,8 +3,8 @@
 import { useState } from "react"
 import { Search, TrendingUp, TrendingDown } from "lucide-react"
 import { Input } from "@/components/ui/input"
-import { NIFTY_50_STOCKS } from "@/lib/dummy-data"
-import { cn } from "@/lib/utils"
+import { NIFTY_50_STOCKS } from "@/utils/dummy-data"
+import { cn } from "@/utils/utils"
 
 interface StockListProps {
   selectedStock: string | null
