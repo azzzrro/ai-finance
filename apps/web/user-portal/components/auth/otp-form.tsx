@@ -6,14 +6,16 @@ import { useState, useRef, useEffect } from "react"
 import { useRouter } from "next/navigation"
 import { ArrowRight, RefreshCw } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { DemoNotice } from "@/components/auth/demo-notice"
 
 interface OTPFormProps {
   email?: string
   redirectTo: string
   onResend?: () => void
+  showDemoHint?: boolean
 }
 
-export function OTPForm({ email = "user@example.com", redirectTo, onResend }: OTPFormProps) {
+export function OTPForm({ email = "user@example.com", redirectTo, onResend, showDemoHint = false }: OTPFormProps) {
   const router = useRouter()
   const [otp, setOtp] = useState(["", "", "", "", "", ""])
   const [isLoading, setIsLoading] = useState(false)
@@ -71,6 +73,15 @@ export function OTPForm({ email = "user@example.com", redirectTo, onResend }: OT
 
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
+      {showDemoHint && (
+        <DemoNotice>
+          <p className="font-medium">This is a demo product</p>
+          <p className="text-muted-foreground">
+            Enter <span className="font-mono font-semibold text-foreground">000000</span> as your verification code.
+          </p>
+        </DemoNotice>
+      )}
+
       <div className="space-y-4">
         <p className="text-sm text-muted-foreground text-center lg:text-left">
           We&apos;ve sent a 6-digit verification code to <span className="text-foreground font-medium">{email}</span>

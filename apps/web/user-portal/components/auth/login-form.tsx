@@ -9,6 +9,7 @@ import { Eye, EyeOff, Mail, Lock, ArrowRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
+import { DemoNotice } from "@/components/auth/demo-notice"
 
 export function LoginForm() {
   const router = useRouter()
@@ -31,6 +32,14 @@ export function LoginForm() {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
+      <DemoNotice>
+        <p className="font-medium">This is a demo product</p>
+        <p className="text-muted-foreground">
+          Sign in with any email and password. You don&apos;t need to sign up or create an account. On the next
+          screen, use the code <span className="font-mono font-semibold text-foreground">000000</span>.
+        </p>
+      </DemoNotice>
+
       <div className="space-y-4">
         <div className="space-y-2">
           <Label htmlFor="email" className="text-foreground">
